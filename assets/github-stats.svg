@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+    width="650" height="280" viewBox="0 0 650 280">
+    <rect x="1" y="1" width="648" height="278"
+          rx="8" fill="#0d1117" stroke="#713030"/>
+    <text x="30" y="40" fill="#ff3535"
+          font-size="23" font-weight="bold"
+          font-family="Arial">N-T-V's GitHub Stats</text>
+
+    <circle cx="35" cy="80" r="4" fill="#ff3535"/>
+    <text x="52" y="85" fill="#e6edf3"
+          font-size="17" font-family="Arial">Total Stars Earned</text>
+    <text x="615" y="85" fill="#ffffff"
+          font-size="17" font-weight="bold"
+          text-anchor="end" font-family="Arial">0</text>
+    
+    <circle cx="35" cy="118" r="4" fill="#ff3535"/>
+    <text x="52" y="123" fill="#e6edf3"
+          font-size="17" font-family="Arial">Commits (Past Year)</text>
+    <text x="615" y="123" fill="#ffffff"
+          font-size="17" font-weight="bold"
+          text-anchor="end" font-family="Arial">3</text>
+    
+    <circle cx="35" cy="156" r="4" fill="#ff3535"/>
+    <text x="52" y="161" fill="#e6edf3"
+          font-size="17" font-family="Arial">Total Pull Requests</text>
+    <text x="615" y="161" fill="#ffffff"
+          font-size="17" font-weight="bold"
+          text-anchor="end" font-family="Arial">0</text>
+    
+    <circle cx="35" cy="194" r="4" fill="#ff3535"/>
+    <text x="52" y="199" fill="#e6edf3"
+          font-size="17" font-family="Arial">Total Issues</text>
+    <text x="615" y="199" fill="#ffffff"
+          font-size="17" font-weight="bold"
+          text-anchor="end" font-family="Arial">0</text>
+    
+    <circle cx="35" cy="232" r="4" fill="#ff3535"/>
+    <text x="52" y="237" fill="#e6edf3"
+          font-size="17" font-family="Arial">Contributed Repositories</text>
+    <text x="615" y="237" fill="#ffffff"
+          font-size="17" font-weight="bold"
+          text-anchor="end" font-family="Arial">0</text>
+    </svg>
