@@ -222,14 +222,14 @@ Computer Science graduate and cybersecurity enthusiast with a keen interest in b
 
 ## ⌘ 06. PRACTICAL LABS & ACHIEVEMENTS
 
-<a name="tryhackme-labs"></a>
-
 <table width="100%">
 <tr>
 <td width="700">
 
 <details>
 <summary><b>TryHackMe — Selected Completed Rooms</b></summary>
+
+<a name="tryhackme-labs"></a>
 
 <br>
 
@@ -247,14 +247,14 @@ Computer Science graduate and cybersecurity enthusiast with a keen interest in b
 </tr>
 </table>
 
-<a name="vulnhub-labs"></a>
-
 <table width="100%">
 <tr>
 <td width="700">
 
 <details>
 <summary><b>VulnHub — Completed Machines</b></summary>
+
+<a name="vulnhub-labs"></a>
 
 <br>
 
