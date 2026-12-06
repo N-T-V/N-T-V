@@ -1,0 +1,134 @@
+
+name: Generate GitHub Statistics
+
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/stats.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate statistics SVG
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+          import urllib.request
+
+          username = "N-T-V"
+
+          query = """
+          query($login: String!) {
+            user(login: $login) {
+              repositories(first: 100, privacy: PUBLIC, isFork: false, ownerAffiliations: OWNER) {
+                nodes {
+                  stargazerCount
+                }
+                pageInfo {
+                  hasNextPage
+                }
+              }
+              contributionsCollection {
+                totalCommitContributions
+              }
+              pullRequests {
+                totalCount
+              }
+              issues {
+                totalCount
+              }
+              repositoriesContributedTo(
+                contributionTypes: [COMMIT, ISSUE, PULL_REQUEST, REPOSITORY]
+              ) {
+                totalCount
+              }
+            }
+          }
+          """
+
+          request = urllib.request.Request(
+              "https://api.github.com/graphql",
+              data=json.dumps({
+                  "query": query,
+                  "variables": {"login": username}
+              }).encode(),
+              headers={
+                  "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                  "Content-Type": "application/json"
+              }
+          )
+
+          with urllib.request.urlopen(request) as response:
+              result = json.load(response)
+
+          if result.get("errors"):
+              raise RuntimeError(result["errors"])
+
+          user = result["data"]["user"]
+
+          stars = sum(
+              repo["stargazerCount"]
+              for repo in user["repositories"]["nodes"]
+          )
+
+          stats = [
+              ("Total Stars Earned", stars),
+              ("Commits (Past Year)", user["contributionsCollection"]["totalCommitContributions"]),
+              ("Total Pull Requests", user["pullRequests"]["totalCount"]),
+              ("Total Issues", user["issues"]["totalCount"]),
+              ("Contributed Repositories", user["repositoriesContributedTo"]["totalCount"])
+          ]
+
+          svg = '''<svg xmlns="http://www.w3.org/2000/svg"
+              width="650" height="280" viewBox="0 0 650 280">
+              <rect x="1" y="1" width="648" height="278"
+                    rx="8" fill="#0d1117" stroke="#713030"/>
+              <text x="30" y="40" fill="#ff3535"
+                    font-size="23" font-weight="bold"
+                    font-family="Arial">N-T-V's GitHub Stats</text>
+          '''
+
+          for i, (label, value) in enumerate(stats):
+              y = 85 + i * 38
+              svg += f'''
+              <circle cx="35" cy="{y-5}" r="4" fill="#ff3535"/>
+              <text x="52" y="{y}" fill="#e6edf3"
+                    font-size="17" font-family="Arial">{label}</text>
+              <text x="615" y="{y}" fill="#ffffff"
+                    font-size="17" font-weight="bold"
+                    text-anchor="end" font-family="Arial">{value}</text>
+              '''
+
+          svg += "</svg>"
+
+          os.makedirs("assets", exist_ok=True)
+
+          with open("assets/github-stats.svg", "w") as file:
+              file.write(svg)
+          PY
+
+      - name: Commit statistics image
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/github-stats.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "Update GitHub statistics"
+            git push
+          fi
