@@ -18,7 +18,7 @@
           font-size="17" font-family="Arial">Commits (Past Year)</text>
     <text x="615" y="123" fill="#ffffff"
           font-size="17" font-weight="bold"
-          text-anchor="end" font-family="Arial">3</text>
+          text-anchor="end" font-family="Arial">9</text>
     
     <circle cx="35" cy="156" r="4" fill="#ff3535"/>
     <text x="52" y="161" fill="#e6edf3"
